@@ -13,11 +13,9 @@ Mat[i] = i;
 std::random_device rd;
 std::mt19937 g (rd());
 do{
-std::shuffle(Mat.begin(),Mat.end(),g);
-if(!(IsSolvable())){
-    std::cout <<Mat << "\nIs Not Solvable \n";
 
-}
+std::shuffle(Mat.begin(),Mat.end(),g);
+
 }while(!(IsSolvable()));
 
 for(size_t rowIndex{0} ; rowIndex < Mat.getRow();rowIndex++)
@@ -39,18 +37,20 @@ for(size_t colIndex{0}; colIndex < Mat.getCol(); colIndex++)
 
 void Board::Print()
 {
-    std::cout<< "\033[2J\033[H";
+  std::cout << "\033[2J\033[H" << std::flush;
 std::cout << Mat;    
 }
 bool Board::Move()
 {
 char Ch{'8'};
-while(!(std::cin >> Ch) || (Ch != 'w' && Ch != 's'&& Ch != 'a' && Ch != 'd'))
+while(Ch != 'w' && Ch != 's'&& Ch != 'a' && Ch != 'd')
 {
-    std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
-
-std::cout << "Invalid Input , Please Enter (w) To Move Up ,(s) To Move Down , (d) To Move Right Or (a) To Move Left!\n";
+    Ch = _getch();
+    if(Ch == 'q')
+    {
+        std::cout << "Quitting Game ...\n";
+      throw std::runtime_error("Quit game");
+    }
 }
 
 

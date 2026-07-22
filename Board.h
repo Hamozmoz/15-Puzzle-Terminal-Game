@@ -2,6 +2,7 @@
 #define Board_H
 #include "Matrix.h"
 #include <iostream>
+#include <conio.h>
 struct plrLocation
 {
 size_t rowN;
