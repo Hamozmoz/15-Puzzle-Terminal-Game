@@ -3,6 +3,7 @@
 #include <vector>
 #include <cassert>
 #include <ostream>
+#include <iomanip>
 template <typename T>
 class Matrix{
 
@@ -85,7 +86,8 @@ for(size_t Row{0} ; Row < mat.row ;Row++)
 {
 for(size_t Col{0}; Col < mat.col; Col++)
 {
-    out << mat(Row,Col) << "  ";
+    
+    out <<std::setw(4) << std::left << mat(Row,Col) ;
 }
 
    out << "\n"; 

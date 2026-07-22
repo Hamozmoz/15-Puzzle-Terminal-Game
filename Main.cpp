@@ -14,8 +14,11 @@ while(!boar.GameWon)
 {
 boar.Print();
 boar.Move();
-
+boar.CheckState();
 }
 
-
+if(boar.GameWon)
+{
+    std::cout << "\033[32mCongrats! You Won! \033[0m\n";
+}
 }
