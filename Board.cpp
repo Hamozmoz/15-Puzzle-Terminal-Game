@@ -37,7 +37,7 @@ std::cout << Mat;
 bool Board::Move()
 {
 char Ch{'8'};
-while(!(std::cin) >> Ch || Ch != 'w' || Ch != 's'|| Ch != 'a' || Ch != 'd')
+while(!(std::cin >> Ch) || (Ch != 'w' && Ch != 's'&& Ch != 'a' && Ch != 'd'))
 {
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
@@ -46,21 +46,60 @@ std::cout << "Invalid Input , Please Enter (w) To Move Up ,(s) To Move Down , (d
 }
 
 
-int pValue;
-int tValue;
-
 if(Ch == 'w')
 {
-    if(Nullc.rowN != 0){
-pValue =  Mat(Nullc.rowN,Nullc.colN);
-tValue = Mat(Nullc.rowN -1,Nullc.colN);
+    if(Nullc.rowN > 0){
+
+std::swap(Mat(Nullc.rowN, Nullc.colN), Mat(Nullc.rowN - 1, Nullc.colN));
+ Nullc.rowN --;
 }
 else{
     std::cout << "Cannot Move Further Up ! \n";
 }
 }
+if(Ch == 's')
+{
+if(Nullc.rowN < Mat.getRow() -1)
+{
+    std::swap(Mat(Nullc.rowN,Nullc.colN), Mat(Nullc.rowN +1 , Nullc.colN));
+    Nullc.rowN ++;
+}
+else{
+    std::cout << "Cannot Move Further Down ! \n";
+}
 
-
-
+}
+if(Ch == 'a')
+{
+    if(Nullc.colN > 0)
+    {
+        std::swap(Mat(Nullc.rowN,Nullc.colN),Mat(Nullc.rowN , Nullc.colN - 1));
+        Nullc.colN --;
+    }else
+    {
+         std::cout << "Cannot Move Further Left ! \n";
+    }
+}
+if(Ch == 'd')
+{
+    if(Nullc.colN < Mat.getCol() - 1)
+    {
+         std::swap(Mat(Nullc.rowN,Nullc.colN),Mat(Nullc.rowN , Nullc.colN + 1));
+         Nullc.colN ++;
+    }else
+    {
+           std::cout << "Cannot Move Further Right ! \n";
+    }
+}
 return true;
+}
+
+
+
+void Board::CheckState()
+{
+
+
+
+
 }

@@ -19,7 +19,7 @@ bool GameWon {false};
 Board(size_t r =4, size_t c =4) ;
 void Print();
 bool Move();
-
+void CheckState();
 
 };
 

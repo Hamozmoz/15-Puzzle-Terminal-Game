@@ -85,7 +85,7 @@ for(size_t Row{0} ; Row < mat.row ;Row++)
 {
 for(size_t Col{0}; Col < mat.col; Col++)
 {
-    out << mat(Row,Col) << " ";
+    out << mat(Row,Col) << "  ";
 }
 
    out << "\n"; 
