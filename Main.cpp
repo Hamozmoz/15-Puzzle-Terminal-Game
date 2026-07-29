@@ -13,6 +13,14 @@
 
 
 int main(){
+    
+
+    char C = 'l';
+    while(C != ' '){
+        system("cls");
+    std::cout << "Please Press Space To Start\n";
+        C = _getch();
+    
 Board boar;
 while(!boar.GameWon)
 {
