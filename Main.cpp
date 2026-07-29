@@ -7,11 +7,16 @@
 #include<random>
 #include "Matrix.h"
 #include "Board.h"
+#include <thread> 
+#include <chrono>
+
+
 
 int main(){
 Board boar;
 while(!boar.GameWon)
 {
+    
 boar.Print();
 boar.Move();
 boar.CheckState();

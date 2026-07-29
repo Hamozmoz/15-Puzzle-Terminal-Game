@@ -4,6 +4,8 @@
 #include <cassert>
 #include <ostream>
 #include <iomanip>
+#include <cstdlib>
+
 template <typename T>
 class Matrix{
 

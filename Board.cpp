@@ -37,7 +37,7 @@ for(size_t colIndex{0}; colIndex < Mat.getCol(); colIndex++)
 
 void Board::Print()
 {
-  std::cout << "\033[2J\033[H" << std::flush;
+  system("cls");
 std::cout << Mat;    
 }
 bool Board::Move()
@@ -61,9 +61,7 @@ if(Ch == 'w')
 std::swap(Mat(Nullc.rowN, Nullc.colN), Mat(Nullc.rowN - 1, Nullc.colN));
  Nullc.rowN --;
 }
-else{
-    std::cout << "Cannot Move Further Up ! \n";
-}
+
 }
 if(Ch == 's')
 {
@@ -72,9 +70,7 @@ if(Nullc.rowN < Mat.getRow() -1)
     std::swap(Mat(Nullc.rowN,Nullc.colN), Mat(Nullc.rowN +1 , Nullc.colN));
     Nullc.rowN ++;
 }
-else{
-    std::cout << "Cannot Move Further Down ! \n";
-}
+
 
 }
 if(Ch == 'a')
@@ -83,9 +79,6 @@ if(Ch == 'a')
     {
         std::swap(Mat(Nullc.rowN,Nullc.colN),Mat(Nullc.rowN , Nullc.colN - 1));
         Nullc.colN --;
-    }else
-    {
-         std::cout << "Cannot Move Further Left ! \n";
     }
 }
 if(Ch == 'd')
@@ -94,9 +87,6 @@ if(Ch == 'd')
     {
          std::swap(Mat(Nullc.rowN,Nullc.colN),Mat(Nullc.rowN , Nullc.colN + 1));
          Nullc.colN ++;
-    }else
-    {
-           std::cout << "Cannot Move Further Right ! \n";
     }
 }
 return true;
@@ -148,12 +138,12 @@ if(Mat[i] == i+1)
 NumsInTrueOrder ++;
 }
 
+
+}
 if(NumsInTrueOrder == 15)
 {
     GameWon = true;
 }
-}
-
 
 
 }
